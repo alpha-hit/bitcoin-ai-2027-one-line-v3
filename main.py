@@ -72,6 +72,13 @@ def validate(line):
                       % (len(line), MAX_CHARS))
     if "  " in line:
         errors.append("line contains a double space")
+    # Identity beats: these three specifics are what make the line
+    # land — a concrete amount, a concrete rail, and a concrete cover
+    # story. Without them the joke is generic; with them it is
+    # unmistakably this entry.
+    for beat in ("0.0004 BTC", "Lightning", "'networking'"):
+        if beat not in line:
+            errors.append("missing identity beat: %r" % beat)
     digest = hashlib.sha256(line.encode("utf-8")).hexdigest()
     if digest != EXPECTED_SHA256:
         errors.append("SHA-256 pin mismatch: %s" % digest)
